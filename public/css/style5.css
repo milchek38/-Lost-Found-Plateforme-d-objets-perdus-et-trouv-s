@@ -1,0 +1,33 @@
+
+
+.p{
+    padding-left: 20px;
+}
+
+.contenu{
+    padding-left: 10px;
+}
+
+/* footer */
+
+footer{
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+  }
+
+  /* media */
+@media only screen and (max-width: 1168px) {
+
+
+    .colume{
+        display: flex;
+        flex-direction: column;
+    }
+  
+    .contenu{
+        max-width: 10%;
+    }
+  
+    
+  }

@@ -1,0 +1,45 @@
+{% extends "base.html.twig" %}
+
+{% block title %} {{ parent() }} | Détails de l'annonce rechercher{% endblock %}
+
+{% block body %}
+
+
+
+
+    <h1 class="text-center">{{ annonceRecherche.titre }}</h1>
+
+    <div class="card mb-3 col-8 mx-auto couleur2">
+
+            <h4 class="card-text text-center">Numéro d'annonce: {{annonceRecherche.id}}</h4>
+        {% if null != annonceRecherche.photo %}
+            <div class="text-center mt-2">
+                <img src="{{ vich_uploader_asset(annonceRecherche) }}" class="img-fluid" alt="photo" style="max-height:500px">
+            </div>
+        {% endif %}
+        <div class="card-body">
+            <h5 class="card-title text-center">{{ annonceRecherche.titre }}</h5>
+            <p class="card-text text-center">{{ annonceRecherche.adresseLieu}}</p>
+            <p class="card-text text-center">{{ annonceRecherche.departement}}</p>
+            <p class="card-text text-center">{{ annonceRecherche.pays}}</p>
+            <p class="card-text text-center">{{ annonceRecherche.prix}} €</p>
+            <p class="card-text">{{ annonceRecherche.texte|nl2br }}</p>
+        </div>
+    </div>
+       
+       
+     <div class="text-center">
+        {% if statut in ['En attente de validation', 'Validé'] %}
+          <a href="" class="btn btn-warning col-2 mb-3">Cette annonce est en cours de traitement</a>
+        {% else %}
+              <a href="{{ path('app_notification',{id:annonceRecherche.id}) }}" class="btn btn-info col-2 mb-3">J'ai Trouvé</a>       
+         {% endif %}
+
+    </div>
+    <div class="text-center">
+        <a href="{{ path('app_recherche') }}" class="btn btn-primary col-2 mb-3">Retour aux Annonces Recherche</a>
+    </div>
+    
+
+
+{% endblock %}

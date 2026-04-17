@@ -1,0 +1,18 @@
+{% extends "base.html.twig" %}
+
+{% block title %} {{ parent() }} | Inscription {% endblock %}
+
+{% block body %}
+    <h1 class="text-center mt-5">Formulaire d'inscription</h1>
+    <div class="col-5 mx-auto">
+        {{ form_start(formUser) }}
+         {{ form_row(formUser._token) }} {# Ajouter un champ CSRF #}
+            {{ form_widget(formUser) }}
+            <div class="d-flex justify-content-center">
+                <button class="btn btn-primary">S'inscrire</button>
+            </div>
+        {{ form_end(formUser) }}
+    </div>
+
+{% endblock %} 
+ 

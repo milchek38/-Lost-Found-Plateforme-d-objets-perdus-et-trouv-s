@@ -1,0 +1,50 @@
+{% extends "base.html.twig" %}
+
+{% block title %} {{ parent() }} | les Annonces Trouvé{% endblock %}
+
+{% block body %}
+
+    <h1 class="text-center mb-4"> Les Annonces Trouvé</h1>
+    <div class="row justify-content-center text-center">
+       <div class="col-md-3 mt-3 round-circle">
+        {% include "front/_filter.html.twig" with {form: form} only %}
+     </div>
+     {% for annonceTrouveSearch in  pagination  %}
+          <div class="col-md-3 mt-3">
+            <div class="card cardet">
+            {% if null != annonceTrouveSearch.photo %}
+                  <div class="card-header card-headerajuste">
+                        <div style="max-height:250px;overflow:hidden" class="text-center">
+                            <img src="{{ vich_uploader_asset(annonceTrouveSearch) }}" class="imgrech img-fluid" alt="illustration">
+                        </div>
+                   </div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{annonceTrouveSearch.titre }}</h5>
+                <h5>{{annonceTrouveSearch.adresseLieu}}</h5>
+                <p>{{annonceTrouveSearch.departement}}</p>
+                <p>{{annonceTrouveSearch.pays}}</p>
+                <p>{{annonceTrouveSearch.prix}} €</p>
+                <p class="card-text">{{ annonceTrouveSearch.text|u.truncate(50, '...', false) }}</p>
+                <div class="d-flex justify-content-between">
+                    <p class="card-text"><small class="text-muted">{{ "Publié le " ~ annonceTrouveSearch.datePublication|date("d m Y à H:i:s") }}</small></p>
+                </div>    
+            </div>
+            <div class="card-footer">
+                 <a href="{{ path('voir_annonceTrouve', {id:annonceTrouveSearch.id}) }}">Voir la suite</a> 
+            </div>
+         </div>
+        </div>
+     {% endfor %}
+     </div> 
+
+     
+    <nav class="mt-5 ">
+     {% if pagination.getTotalItemCount > 0 %}
+      <ul class="pagination">
+          {{ knp_pagination_render(pagination) }}
+       </ul>
+      {% endif %}
+    </nav>
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html.twig" %}
+
+{% block title %} {{ parent() }} | Page de présentation{% endblock %}
+
+{% block body %}
+
+<h2 class="text-center mt-2 mb-2"> Bienvenue dans la page de présentation</h2>
+
+
+    <div class="premier-caroussel pt-2 text-center">
+        <img id="caroussel"  src="{{ asset("images/caroussel/caroussel_1.jpg") }}" alt="" width="500px" height="200px">
+    </div>
+    
+    <h4 class="text-center mt-4">Ici nous allons vous présenter le fonctionnement du site </h4>
+ 
+    <p class="text-center mt-2"> étapes de création des annonces :</p>
+    <div class="d-flex justify-content-center">
+       <iframe width="560" height="315" src="https://www.youtube.com/embed/-YIXY4A--sA" frameborder="0" allowfullscreen></iframe>
+    </div>
+     
+    <p class="text-center mt-4"> étapes des annonces Trouve :</p>
+    <div class="d-flex justify-content-center mt-4 ">
+       <iframe width="560" height="315" src="https://www.youtube.com/embed/r0JMXnib1qE" frameborder="0" allowfullscreen></iframe>
+    </div>
+
+      <p class="text-center mt-4"> étapes des annonces Recherche :</p>
+    <div class="d-flex justify-content-center mt-4 ">
+       <iframe width="560" height="315" src="https://www.youtube.com/embed/c6p_t9NfDwM" frameborder="0" allowfullscreen></iframe>
+    </div>
+     
+     
+ 
+
+
+
+{% endblock %}
+
+     {% block javascripts %}
+         
+       <script src="{{asset("js/caroussel.js")}}"></script>
+    {% endblock %}

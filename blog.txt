@@ -1,0 +1,86 @@
+9 – Blog 
+    9.1 - Modification de .env
+
+    9.2 - Création de la BDD 	
+
+    9.3 - Création de l’entité User
+        9.3.1 - Ajouter le pseudo, le prénom et le nom de l’utilisateur
+
+    9.4 - Faire les Migrations
+
+    9.5 - Faire les fixtures
+        9.5.1 - composer require --dev doctrine/doctrine-fixtures-bundle
+        9.5.2 - Création de plusieurs utilisateurs
+        9.5.3 - Load des fixtures : php bin/console doctrine:fixtures:load --apend
+    
+    9.6 - FrontController
+
+    9.7 - Créer le menu et faire un peu de design (bootstrap themes)
+
+    9.8 - Création de l’inscription 
+        9.8.1 - création de la route dans FrontController 
+        9.8.2 - création du formulaire UserType
+        9.8.3 - Gestion du formulaire sur la route
+        9.8.4 – Affichage du formulaire sur inscription.html.twig
+        9.8.5 – gestion de l’insertion dans le FrontController
+        9.8.5 - faire les asserts
+
+    9.9 - Faire la connexion (make:auth)
+        9.9.1 -  Modifier le menu
+        9.9.2 – Message Flash	
+
+    9.10 – Faire une page profil grâce à un UserController
+        9.10.1 – Modifier les nom pour ‘profil’
+        9.10.2 – Ajouter le lien dans le menu. Si connecté alors on a plus Connexion et Inscription mais Profil + Déconnexion
+
+    9.11 – Création de l’entité article 
+        9.11.1 – Dans le Front Controller créer la route ‘Nouvel Article’
+        9.11.2 – Seul les utilisateurs connectés peuvent poster des articles
+        9.11.3 – Créer le formulaire puis le traiter dans le Front Controller
+        9.11.4 – Créer le template newArticle.html.twig
+        9.11.5 – Ajouter dans le menu le lien uniquement si l’utilisateur est connecté. 
+        9.11.6 – Gérer l’ajout de l’article
+
+    9.12 – Ajouter les articles dans l’index seulement ceux qui sont validés.
+        9.12.1 – Filtre Truncate : composer require twig/string-extra
+
+    9.13- Création de l’adminController
+        9.13. 1 – création de 2 boutons dans la page index pour gérer les utilisateurs et les articles
+
+    9.14 – Admin Article
+        9.14.1 – Création de la route
+        9.14.2 – Création du Template
+
+    9.15 – Gestion du changement de statut
+    	9.15.1 - Création d'une route qui permettra de traiter le changement de statut. (1 seule route pour les 2 statuts)
+        9.15.2 - Modification de l'article sélectionner (setStatut())
+        9.15.3 - Envoie en BDD des modifications
+
+    9.16 – Page pour voir l’article
+        9.16.1 – Création d’un bouton supprimer avec un token
+
+    9.17 – Modifier Menu pour mettre l’admin
+
+    9.18 – Gestion de la photo 
+        9.18.1 – Installation de VichUploader
+        9.18.2 – Créer un mapping 
+        9.18.3 – Dans l’entité mettre l’annotion @Vich\Uploadable
+            use Vich\UploaderBundle\Mapping\Annotation as Vich;
+            
+        9.18.4 – Créer une propriété qui n’est pas lié à la BDD pour stocker la photo temporaire
+        9.18.5 – Créer getter et setter pour la nouvelle propriété
+        9.18.6 – Créer une propriété LIÉE avec la BDD pour gérer la maj
+        9.18.7 – Changer le formulaire.
+            - On afficher maintenant la nouvelle propriété non liée avec la BDD 
+            - Puis on utilise VichImageType ::class
+        
+    9.19 – Gestion de la page contact
+        9.19.1 – Instalation de SwiftMailer : composer require symfony/swiftmailer-bundle
+        9.19.2 – Pour le mode de dev on va changer dans config/packages/dev/web_profiler.yaml 
+            Intercept_redirects à true. 
+            Cela va permettre de stopper les redirections. Cela nous permettra de voir nos mails.
+        9.19.3 – On crée notre form avec le maker. On ajoute les champs que l’on souhaite
+        9.19.4 – On crée le template et on prépare le formulaire
+        9.19.5 – Dans le controller on gère l’affichage du fomulaire
+        9.19.6 – Création du template email très basique
+        9.19.7 – Retour dans le controller Pour gérer la création du mail.

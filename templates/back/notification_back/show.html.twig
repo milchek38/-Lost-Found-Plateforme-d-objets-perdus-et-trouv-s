@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ parent() }} | Notification  {% endblock %}
+
+{% block body %}
+    <h1>Notification</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ notification.id }}</td>
+            </tr>
+            <tr>
+                <th>Id de la Transaction</th>
+                <td>{{ notification.idTransaction }}</td>
+            </tr>
+            <tr>
+                <th>Id de l'Expediteur</th>
+                <td>{{ notification.idExpediteur }}</td>
+            </tr>
+            <tr>
+                <th>Contenu</th>
+                <td>{{ notification.contenu|nl2br }}</td>
+            </tr>
+            <tr>
+                <th>Type de Notif</th>
+                <td>{{ notification.typeNotif }}</td>
+            </tr>
+            <tr>
+                <th>Numero de l'Annonce Recherche</th>
+                <td>{{ notification.numeroAnnonceRecherche }}</td>
+            </tr>
+            <tr>
+                <th>Statut</th>
+                <td>{{ notification.statut ? 'Lu' : 'Non lu' }}</td>
+            </tr>
+            <tr>
+                <th>Numero de l'Annonce Trouve</th>
+                <td>{{ notification.numeroAnnonceTrouve }}</td>
+            </tr>
+            <tr>
+                <th>Date D'envoi</th>
+                <td>{{ notification.DateDenvoi ? notification.DateDenvoi|date('d-m-Y H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="d-flex justify-content-start mb-4 ms-2">
+      <a class="btn btn-primary"href="{{ path('app_notification_back_index') }}">Retour à la liste</a>
+    </div>
+
+    <div class="d-flex justify-content-center mb-4 ms-2">
+    {{ include('back/notification_back/_delete_form.html.twig') }}
+    </div>
+{% endblock %}

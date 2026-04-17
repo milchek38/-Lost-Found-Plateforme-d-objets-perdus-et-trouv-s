@@ -1,0 +1,533 @@
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family: 'Roboto', sans-serif;
+}
+
+
+
+.card{
+    border-radius: 25px;
+    box-shadow: 3px 3px;
+}
+
+.card img{
+    border-radius: 25px;
+}
+
+.imagesrounded{
+    height: 200px;
+    width: 200px;
+}
+
+.imgrech{
+    width: 250px;
+}
+
+
+.couleur2{
+    background: #fff5e6;
+}
+
+.vich-image img{
+ max-width: 250px;
+}
+
+a{
+    text-decoration: none;
+    color: #36abd5;
+}
+
+/* a du profil pour acceder a mes annonce Recherche */
+.annonceprofil{
+    text-decoration: none;
+   
+}
+
+h6 .text-info:hover{
+ color: black !important;
+}
+/* .annonceprofil a:hover{
+ color: black;
+ width: 250px;
+} */
+
+
+/* text page validation  */
+
+.textjusty{
+  text-align: justify;
+}
+
+/* bare de navigation  */
+.navGlobale{
+    height: 34px;
+    background: rgb(240,240,240);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0px;
+    z-index: 100;
+}
+
+nav ul{
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 5px 0;
+}
+
+
+
+.sous{
+    display: none;
+    background: rgb(240,240,240);
+    border-radius: 0 0 10px 10px;
+}
+
+.sous li{
+    padding: 5px 0;
+}
+
+nav ul li:hover .sous{
+    display: block;
+}
+
+nav a {
+    text-decoration: none;
+    color: #36abd5;
+    font-size:13px;
+    font-weight:bold;
+    padding:10px;
+    background: rgb(240,240,240);
+}
+
+.deroulant{
+    color: #36abd5;
+}
+
+nav a:hover{
+    color:black;
+    font-size:14px;
+}
+
+.deroulant:hover{
+    color: black;
+    
+}
+
+.deroulant > a::after{
+    content: " ▼";
+    font-size: 12px;
+}
+
+span .pa{
+    opacity: 0.33;
+}
+
+/* keyframes */
+@keyframes slideIn {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+/* menu beurger nav  */
+
+
+.menu-burger {
+  display: none;
+  cursor: pointer;
+}
+
+.menu-burger span {
+  display: block;
+  width: 30px;
+  height: 3px;
+  margin-bottom: 5px;
+  background-color: black;
+}
+
+
+#menu__toggle {
+  opacity: 0;
+}
+#menu__toggle:checked + .menu__btn > span {
+  transform: rotate(45deg);
+}
+#menu__toggle:checked + .menu__btn > span::before {
+  top: 0;
+  transform: rotate(0deg);
+}
+#menu__toggle:checked + .menu__btn > span::after {
+  top: 0;
+  transform: rotate(90deg);
+}
+#menu__toggle:checked ~ .menu__box {
+  left: 0 !important;
+}
+.menu__btn {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  z-index: 1;
+}
+.menu__btn > span,
+.menu__btn > span::before,
+.menu__btn > span::after {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background-color: #616161;
+  transition-duration: .25s;
+}
+.menu__btn > span::before {
+  content: '';
+  top: -8px;
+}
+.menu__btn > span::after {
+  content: '';
+  top: 8px;
+}
+.menu__box {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 300px;
+  height: 100%;
+  margin: 0;
+  padding: 80px 0;
+  list-style: none;
+  background-color: #ECEFF1;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, .4);
+}
+
+.hamburger-menu{
+  display:none!important;
+}
+
+
+/* pagination */
+
+.pagination{
+ background-color: #ECEFF1;
+ /* margin: 5px; */
+
+ margin-left: 10px;
+ margin-right: 10px;
+ 
+}
+
+
+/* card message */
+
+/* 
+.cardet {
+  height: 668px; /* ajuster la hauteur souhaitée */
+
+
+ /* .card-headerajuste {
+  height: 350px; /* ajuster la hauteur souhaitée */
+
+
+/* card annonce  */
+
+.cardet {
+    height: 668px; /* ajuster la hauteur souhaitée */
+  }
+  
+.card-headerajuste {
+    height: 350px; /* ajuster la hauteur souhaitée */
+  }
+
+.cardMessage{
+  height: 550px ;
+}  
+
+
+/* style pour l'image profil */
+.tailleImgProfil{
+ width: 44%;
+ padding-right:150px;
+}
+/* image de l'iconne cloche pour les notifications  */
+#imgCloche{
+    max-width: 20%;
+    max-height: auto;
+}
+
+
+
+/* body */
+body {
+    position: relative;
+    min-height: 100vh;
+    padding-bottom: 80px; /* hauteur du footer */
+  }
+
+  .selectsouscategorie{
+   height: 400px!important;
+    width: 100%!important;
+    overflow: hidden!important;
+    margin-left: 10px;
+    border-radius: 10px;
+    
+  }
+/* form de annonce recherche le select qui et la barre de recherche  */
+ .barreRecherche{
+  margin-bottom: 50px;
+  margin-left: 10px;
+ }
+
+ .text-titreRecherche{
+  font-size: 1em;
+  padding-bottom: 5px;
+ }
+
+ 
+
+
+
+
+
+
+ /* page validation */
+/* bouton valider et contester div   */
+
+ .rond{
+  border-radius: 18%;
+ }
+
+
+
+ /* menu */
+
+ .hamburger-menu {
+  position: relative;
+  z-index: 9999;
+ display: flex;
+ }
+
+
+  /* footer */
+
+  footer {
+
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    height: 30px;
+    background: #00b894;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  footer a {
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
+    margin: 10px;
+    transition: color 0.3s ease;
+  }
+  
+  footer a:hover {
+    color: orange;
+  }
+  
+  footer p {
+    color: #333;
+    font-size: 12px;
+    margin: 10px;
+    opacity: 0;
+    animation: fade-in 0.5s ease-in-out forwards;
+    animation-delay: 1s;
+  }
+  
+  /* mention légale */
+  .mentions-legales{
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    line-height: 1.5;
+    color: #333;
+    margin: 20px auto;
+    max-width: 800px;
+    padding: 20px;
+    background-color: #f8f8f8;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  
+  .mentions-legales h2 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+  
+  .mentions-legales p {
+    margin: 0 0 10px;
+  }
+
+  /* chartre */
+
+  .chatre{
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    line-height: 1.5;
+    color: #333;
+    margin: 20px auto;
+    max-width: 800px;
+    padding: 20px;
+    background-color: #f8f8f8;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  
+  .chatre h2 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+  
+  .chatre p {
+    margin: 0 0 10px;
+  }
+
+
+
+  /* ----- a propos  */
+ 
+  .about {
+    margin: 50px auto;
+    max-width: 800px;
+    padding: 0 20px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+  }
+  
+  .about h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  
+  .about p {
+    margin-bottom: 20px;
+  }
+  
+  .about ul {
+    margin-left: 20px;
+    margin-bottom: 20px;
+  }
+  
+  .about ul li {
+    list-style: disc;
+  }
+  
+  .about a {
+    color: #333;
+    text-decoration: none;
+    border-bottom: 2px solid #333;
+    transition: all 0.3s ease;
+  }
+  
+  .about a:hover {
+    color: #666;
+    border-bottom-color: #666;
+  }
+
+  /* -------------------------------- condition générale de vente */
+
+  .cgv{
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    line-height: 1.5;
+    color: #333;
+    margin: 20px auto;
+    max-width: 800px;
+    padding: 20px;
+    background-color: #f8f8f8;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  }
+  
+  .cgv h2 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+  
+  .cgv p {
+    margin: 0 0 10px;
+  }
+
+
+  .annonce-trouve{
+    padding-left: 50px; 
+  }
+
+
+
+
+
+/* --------------------------------- card de l'acceuille */
+ 
+
+
+
+ /* keyframes accueille */
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+
+ /* media screnn nav men beurgeur */
+@media screen and (max-width: 900px) {
+  .navGlobale{
+    display: none;
+  }
+
+  
+
+  .nav{
+    display:block;
+    background-color: hwb(0 95% 5%);
+  }
+
+
+  .hamburger-menu{
+    display:flex!important;
+  }
+  }
+  

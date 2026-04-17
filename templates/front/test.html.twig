@@ -1,0 +1,37 @@
+{% extends "base.html.twig" %}
+
+{% block title %} {{ parent() }} | Profil {% endblock %}
+
+{% block body %}
+
+ {% set memoirePrec = '' %}
+      <p>{{sousCategorie.Categorie.nom}}</p>
+    {% for sousCategories in sousCategorieArray %}
+      <div>
+         <p>{{sousCategorie.Categorie.nom}}</p>
+      </div>
+       {% for sousCategorie in sousCategories %}
+   {% set memoireSous = sousCategories.first().Categorie.nom %} 
+          {% if memoirePrec != memoireSous %}
+             <p>{{sousCategorie.Categorie.nom}}</p>
+            {% set memoirePrec = memoireSous %} 
+          {% endif %}
+
+          
+          <div>
+               <p>{{sousCategorie.nom}}</p>
+               {# <p>{{sousCategorie.Categorie.nom}}</p> #}
+          </div>
+        
+       {% endfor %}
+       
+       
+
+    {% endfor %}
+
+    
+
+
+
+
+{% endblock %}

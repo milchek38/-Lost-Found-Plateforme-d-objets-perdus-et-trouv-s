@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ parent() }} | les index des Litiges{% endblock %}
+
+{% block body %}
+    <h1>les index des Litiges </h1>
+
+    
+      
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Id User</th>
+                <th>Id Transaction</th>
+                <th>Nom</th>
+                <th>Prenom</th>
+                <th>Email</th>
+                <th>Objet</th>
+                <th>Message</th>
+                <th>Date du Litige</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for litige in pagination %}
+            <tr>
+                <td>{{ litige.id }}</td>
+                <td>{{ litige.idUser }}</td>
+                <td>{{ litige.idTransaction }}</td>
+                <td>{{ litige.nom }}</td>
+                <td>{{ litige.prenom }}</td>
+                <td>{{ litige.email }}</td>
+                <td>{{ litige.objet }}</td>
+                <td>{{ litige.message }}</td>
+                <td>{{ litige.dateLitige ? litige.dateLitige|date('d-m-Y H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_litige_show', {'id': litige.id}) }}">voir</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">pas d'enregistrement</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+       <nav class="mt-5 ">
+     {% if pagination.getTotalItemCount > 0 %}
+      <ul class="pagination">
+          {{ knp_pagination_render(pagination) }}
+       </ul>
+      {% endif %}
+    </nav>
+
+
+{% endblock %}

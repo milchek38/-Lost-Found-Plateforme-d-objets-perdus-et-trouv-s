@@ -1,0 +1,41 @@
+{% extends "base.html.twig" %}
+
+{% block title %} {{ parent() }} | Mes Annonces Trouvé{% endblock %}
+
+{% block body %}
+
+    <h1 class="text-center mb-4"> Mes Annonces Trouvé</h1>
+    <div class="row justify-content-center text-center">
+     {% for annonceTrouve in annoncesTrouve %}
+          <div class="col-md-3 mt-3">
+            <div class="card cardet">
+               <h4 class="card-text text-center">Numéro d'annonce: {{annonceTrouve.id}}</h4>    
+            {% if null != annonceTrouve.photo %}
+                  <div class="card-header card-headerajuste">
+                        <div style="max-height:250px;overflow:hidden" class="text-center">
+                            <img src="{{ vich_uploader_asset(annonceTrouve) }}" class="imgrech img-fluid" alt="illustration">
+                        </div>
+                   </div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ annonceTrouve.titre }}</h5>
+                <h5>{{annonceTrouve.adresseLieu}}</h5>
+                <p>{{annonceTrouve.departement}}</p>
+                <p>{{annonceTrouve.pays}}</p>
+                <p>{{annonceTrouve.prix}} €</p>
+                <p class="card-text">{{ annonceTrouve.text|u.truncate(100, '...', false) }}</p>
+                <div class="d-flex justify-content-between">
+                    <p class="card-text"><small class="text-muted">{{ "Publié le " ~ annonceTrouve.datePublication|date("d m Y à H:i:s") }}</small></p>
+                </div>    
+            </div>
+            <div class="card-footer">
+                 <a href="{{ path('voir_profilannonceTrouve', {id:annonceTrouve.id}) }}">Voir la suite</a> 
+            </div>
+         </div>
+        </div>
+     {% endfor %}
+     </div> 
+
+
+
+{% endblock %}

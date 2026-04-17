@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} Contact{% endblock %}
+
+{% block body %}
+    <h1 class="text-center mt-5">Formulaire de Contact</h1>
+
+    {{ include('front/contact_form.html.twig') }}
+    
+     <div class="d-flex justify-content-center">
+                 <a  class="btn btn-primary " href="{{ path('app_front') }}">Retour à l'acceuil</a>
+     </div>
+  
+{% endblock %}

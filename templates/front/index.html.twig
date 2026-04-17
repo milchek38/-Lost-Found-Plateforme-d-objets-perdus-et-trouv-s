@@ -1,0 +1,107 @@
+{% extends 'base.html.twig' %}
+ {% block stylesheets %}
+          <link rel="stylesheet" href="{{asset("css/style3.css")}}">
+        {% endblock %}
+{% block title %} {{ parent() }} | Accueil {% endblock %}
+
+{% block body %}
+
+
+
+<h1 class="text-center">Accueil</h1>
+
+    {% for type, message in app.flashes %}
+        <div class="alert alert-{{type}} col-5 mx-auto text-center">
+            {{ message[0] }}
+        </div>
+    {% endfor %}
+
+  <!-- Banner Section -->
+  <section class="banner">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-12">
+		 <div class="d-flex justify-content-center mb-4 ms-2">
+          <h1 class="display-4">Bienvenue sur notre site</h1>
+		</div>
+          <h2 class="lead text-center">Trouvez ce que vous avez perdu  ou aidez les autres à retrouver ce qu'ils ont perdu.</h2>
+          <div class="mt-2 mb-4 ms-2">
+             <h3 class="text-center">Donnez une récompense ou encaissez une récompense pour ce que vous avez trouvé ou ce que vous cherchez</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- End Banner Section -->
+
+  <!-- Features Section -->
+  <section class="light">
+	<div class="container py-2">
+		<div class="h1 text-center text-dark" id="pageHeaderTitle">Les Annonces</div>
+
+		<article class="postcard light blue">
+			<a class="postcard__img_link" href="#">
+				<img class="postcard__img" src="{{ asset("images/animals.jpg") }}"alt="Image d'annimeaux"/>
+			</a>
+			<div class="postcard__text t-dark">
+				<h1 class="postcard__title blue"><a href="#">Animaux</a></h1>
+				<div class="postcard__bar"></div>
+				<div class="postcard__preview-txt"><p> Retrouvez vos animaux perdus ou redonnez les animaux retrouvés à leur propriétaire. Nous offrons un espace sécurisé et facile à utiliser pour publier des annonces d'animaux perdus ou trouvés. Nos utilisateurs peuvent même offrir une récompense pour leur animal perdu ou pour celui qu'ils ont retrouvé. Ainsi, notre communauté de passionnés d'animaux travaille ensemble pour ramener les animaux à leur foyer.</p> </div>
+			</div>
+		</article>
+		<article class="postcard light red">
+			<a class="postcard__img_link" href="#">
+				<img class="postcard__img" src="{{ asset("images/docadm.jpg") }}" alt="Image document admistratif" />	
+			</a>
+			<div class="postcard__text t-dark">
+				<h1 class="postcard__title red"><a href="#">Document administratif</a></h1>
+				<div class="postcard__bar"></div>
+				<div class="postcard__preview-txt"> <p>Retrouvez votre carte d'identité, votre passeport, votre carte vitale et autres documents perdus en arrêtant d'attendre 6 mois pour les refaire. Publiez simplement votre annonce sur le site avec une récompense.</p> </div>
+			</div>
+		</article>
+		<article class="postcard light green">
+			<a class="postcard__img_link" href="#">
+				<img class="postcard__img"  src="{{ asset("images/creditCard.png") }}" alt="Image de carte bancaire" />
+			</a>
+			<div class="postcard__text t-dark">
+				<h1 class="postcard__title green"><a href="#">Moyens de paiement</a></h1>
+				<div class="postcard__bar"></div>
+				<div class="postcard__preview-txt"><p>Retrouvez votre carte bancaire, votre carnet de chèques et etc  en un rien de temps grâce à notre site ! Plus besoin d'attendre des mois pour récupérer vos biens, il suffit de publier une annonce avec une récompense à la clé.</p>
+			</div>
+		</article>
+		<article class="postcard light yellow">
+			<a class="postcard__img_link" href="#">
+				<img class="postcard__img" src="{{ asset("images/electro.jpg") }}" alt="Image de produit électronique"/>
+			</a>
+			<div class="postcard__text t-dark">
+				<h1 class="postcard__title yellow"><a href="#">Appareils électroniques</a></h1>
+				<div class="postcard__bar"></div>
+				<div class="postcard__preview-txt"> <p>Retrouvez votre téléphone, montre, airpods, ordinateur, etc. Rapidement et facilement en publiant une annonce avec une récompense à la clé. Nous sommes là pour vous aider à retrouver vos biens les plus précieux.</p>
+			</div>
+		</article>
+		<article class="postcard light green">
+			<a class="postcard__img_link" href="#">
+				<img class="postcard__img"  src="{{ asset("images/vetement.jpg") }}" alt="Image de vétement " />
+			</a>
+			<div class="postcard__text t-dark">
+				<h1 class="postcard__title green"><a href="#">Vétement</a></h1>
+				<div class="postcard__bar"></div>
+				<div class="postcard__preview-txt"><p>Retrouvez vos vétements perdus préférés rapidement et facilement grâce à notre site. Que ce soit votre casquette, votre bonnet porte-bonheur, votre t-shirt fétiche vos chaussures ou même votre pantalon, publiez simplement une annonce avec une récompense à la clé et augmentez vos chances de les retrouver.</p>
+			</div>
+		</article>
+        	<article class="postcard light yellow">
+			<a class="postcard__img_link" href="#">
+				<img class="postcard__img" src="{{ asset("images/object.jpg") }}" alt="Image d'objet"/>
+			</a>
+			<div class="postcard__text t-dark">
+				<h1 class="postcard__title yellow"><a href="#">Objet</a></h1>
+				<div class="postcard__bar"></div>
+				<div class="postcard__preview-txt"><p>Retrouvez vos objets de valeur, que ce soit des clés, des montres,  des figurines de collection ou autres, rapidement et facilement en publiant une annonce avec une récompense à la clé.</p>
+			</div>
+		</article>
+	</div>
+</section>
+
+
+
+{% endblock %}

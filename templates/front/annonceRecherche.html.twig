@@ -1,0 +1,55 @@
+
+{% extends "base.html.twig" %}
+
+{% block title %} {{ parent() }} | les Annonces Rechercher{% endblock %}
+
+{% block body %}
+    <h1 class="text-center mb-4"> Les Annonces Rechercher</h1>
+    
+    <div class="row justify-content-center text-center">
+     <div class="col-md-3 mt-3 round-circle">
+        {% include "front/_filter.html.twig" with {form: form} only %}
+     </div>
+     
+     {% for annonceRechercheSearch in pagination %}
+          <div class="col-md-3 mt-3 card-deck">
+            <div class="card cardet ">
+            {% if null != annonceRechercheSearch.photo %}
+                  <div class="card-header card-headerajuste">
+                        <div style="max-height:250px;overflow:hidden" class="text-center">
+                            <img src="{{ vich_uploader_asset(annonceRechercheSearch) }}" class="imgrech img-fluid" alt="illustration">
+                        </div>
+                   </div>
+            {% endif %}
+            <div class="card-body">
+                 
+                <h5 class="card-title">{{ annonceRechercheSearch.titre }}</h5>
+                <h5>{{ annonceRechercheSearch.adresseLieu}}</h5>
+                <p>{{annonceRechercheSearch.departement}}</p>
+                <p>{{annonceRechercheSearch.pays}}</p>
+                <p>{{annonceRechercheSearch.prix}} €</p>
+                <p class="card-text">{{ annonceRechercheSearch.texte|u.truncate(50, '...', false) }}</p>
+                <div class="d-flex justify-content-between">
+                    <p class="card-text"><small class="text-muted">{{ "Publié le " ~ annonceRechercheSearch.datePublication|date("d m Y à H:i:s") }}</small></p>
+                </div>    
+            </div>
+            <div class="card-footer">
+                 {% for c in annonceRechercheSearch.souscategorie.categorie %}
+                    <em class="text-muted text-primary text-italic">#{{ c.n}}</em>
+                 {% endfor %}
+                 <a href="{{ path('voir_annonceRecherche', {id:annonceRechercheSearch.id}) }}">Voir la suite</a> 
+            </div>
+         </div>
+        </div>
+        {% endfor %}
+     </div> 
+
+    <nav class="mt-5 ">
+     {% if pagination.getTotalItemCount > 0 %}
+      <ul class="pagination">
+          {{ knp_pagination_render(pagination) }}
+       </ul>
+      {% endif %}
+    </nav>
+
+{% endblock %}

@@ -1,0 +1,216 @@
+{% extends "base.html.twig" %}
+
+{% block title %} {{ parent() }} | Profil {% endblock %}
+
+{% block body %}
+
+    <h1 class="text-center"> Bienvenue sur votre Profil {{user.pseudo}} </h1>
+    <div class="container">
+    <div class="main-body">
+    
+          <!-- Breadcrumb -->
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href="{{ path('app_front') }}">Accueil</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Profil</li>
+            </ol>
+       
+          <!-- /Breadcrumb -->
+    
+          <div class="row gutters-sm">
+            <div class="col-md-4 mb-3">
+              <div class="card">
+                <div class="card-body">
+                  <div class="d-flex flex-column align-items-center text-center">
+                    {% if null != user.photoProfil %}
+                            <img src="{{ vich_uploader_asset(user) }}" class="rounded-circle" width="150">
+                            {% else %}
+                             <img src="{{ asset("images/photo/alien-gec8b59333_640.png") }}" class="rounded-circle"  style="width: 40px; height: 40px;">
+                    {% endif %} 
+                    <div class="mt-3">
+                      <h4>{{ user.prenom ~ ' ' ~ user.nom }}</h4>
+                      <p class="text-secondary mb-1"> </p>
+                          {% if null != trouveur %}
+                            <p class="text-muted font-size-sm"> {{ trouveur.ville ~ ' '~ trouveur.pays}}</p>
+                           {% elseif null != demandeur %}
+                           <p class="text-muted font-size-sm"> {{demandeur.ville ~ ' '~  demandeur.pays}}</p>
+                        {% endif %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-8">
+              <div class="card mb-3">
+                <div class="card-body">
+                  <div class="row">
+                    <div class="col-sm-3">
+                      <h6 class="mb-0">Prenom Nom </h6>
+                    </div>
+                    <div class="col-sm-9 text-secondary">
+                     {{ user.prenom ~ ' ' ~ user.nom }}
+                    </div>
+                  </div>
+                  <hr>
+                   <div class="row">
+                    <div class="col-sm-3">
+                      <h6 class="mb-0">Email</h6>
+                    </div>
+                       <div class="col-sm-9 text-secondary">
+                          <div class="d-flex justify-content-between">
+                              <p>{{ user.email }}</p>
+                              <a class="btn btn-info" target="__blank" href="{{ path('profilEditEP') }}">editer</a>
+                          </div>
+                       </div>
+                  </div>
+                  <hr>
+                  <div class="row">
+                    <div class="col-sm-3">
+                      <h6 class="mb-0">Pseudo</h6>
+                    </div>
+                       <div class="col-sm-9 text-secondary">
+                          <div class="d-flex justify-content-between">
+                              <p>{{ user.pseudo }}</p>
+                              <a class="btn btn-info" target="__blank" href="{{ path('profilEditEP') }}">editer</a>
+                          </div>
+                       </div>
+                  </div>
+                  <hr>
+                  <div class="row">
+                    <div class="col-sm-3">
+                      <h6 class="mb-0">Date de naissance</h6>
+                    </div>
+                    <div class="col-sm-9 text-secondary">
+                      {{ user.dateNaissance ? user.dateNaissance|date('d-m-Y') : '' }}
+                    </div>
+                  </div>
+                  <hr>
+                  <div class="row">
+                    <div class="col-sm-3">
+                      <h6 class="mb-0">Adresse</h6>
+                    </div>
+                    <div class="col-sm-9 text-secondary">
+                        {% if null != trouveur %}
+                                <div class="d-flex justify-content-between">
+                                  <p> {{trouveur.rue ~ ' ' ~ trouveur.ville ~ ' '~ trouveur.codePostal ~ ' '~ trouveur.pays}}</p>
+                                  <a class="btn btn-info" target="__blank" href="{{ path('profilEdit') }}">editer</a>
+                                </div>
+                           {% elseif null != demandeur %}
+                                <div class="d-flex justify-content-between">
+                                 <p> {{demandeur.rue ~ ' ' ~ demandeur.ville ~ ' '~ demandeur.codePostal ~ ' '~ demandeur.pays}}</p>        
+                                 <a class="btn btn-info" target="__blank" href="{{ path('profilEdit') }}">editer</a>
+                                </div>
+                        {% endif %}
+                    </div>
+                  </div>
+
+                {% if null != user.TrouveurObjet %}
+                  <hr>
+                  <div class="row">
+                    <div class="col-sm-3">
+                        <h6 class="mb-0">Rib</h6>
+                    </div>
+                       <div class="col-sm-9 text-secondary">
+                          <div class="d-flex justify-content-between">
+                              <p>{{ user.TrouveurObjet.rib }}</p>
+                              <a class="btn btn-info" target="__blank" href="{{ path('profilEditRib') }}">editer</a>
+                          </div>
+                       </div>
+                  </div>
+                  <hr>
+                {% endif %}
+                  
+                   <hr>
+                  <div class="row">
+                    <div class="col-sm-3">
+                      <h6 class="mb-0">mon activité</h6>
+                    </div>
+                    <div class="col-sm-9 text-secondary">
+                        {% if null != demandeur %}
+                           <p> Chercheur d'objet</p>
+                        {% endif %}
+                        {% if null != trouveur %}
+                           <p> Trouveur d'objet</p>
+                        {% endif %}
+                    </div>
+                  </div>
+                  <hr>
+                  <div class="row">
+                    <div class="col-sm-12">
+                       {# {% if null != demandeur %} #}
+                          {# <a class="btn btn-info " target="__blank" href="{{ path('profilEdit', {'id': demandeur.id}) }}">editer</a> #}
+                         {# {% elseif null != trouveur %} #}
+                          {# <a class="btn btn-info" target="__blank" href="{{ path('pt') }}">editer</a> #}
+                        {# {% endif %} #}
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row gutters-sm">
+                <div class="col-sm-6 mb-3">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <h6 class="d-flex align-items-center mb-3 annonceprofil"> <a class="annonceprofil" href="{{ path('profilAnnonceRecherche') }}"><i class="material-icons text-info mr-2"> Mes annonces Recherche</i></a></h6>
+                      <small>{{nombreDemandeur}} </small>
+                      <div class= "container-fluid">
+                          {% set nbr = 1  %}
+                          <div class="card-header row d-flex flex-wrap ">
+                          {% for annonceRecherche in annoncesRecherche %}
+                                 {% if null != annonceRecherche.photo %}
+                                    {% if nbr < 3  %}
+                                         <div class="text-center tailleImgProfil pb-3">
+                                           <img style="width:150px " src="{{ vich_uploader_asset(annonceRecherche) }}" alt="illustration">
+                                         </div>
+                                         {% set nbr = nbr + 1  %}
+                                    {% else %}
+                                      </div>
+                                      <div class="card-header row d-flex flex-wrap">
+                                         <div class="text-center tailleImgProfil  pb-3">
+                                           <img style="width:150px" src="{{ vich_uploader_asset(annonceRecherche) }}" alt="illustration">
+                                         </div>
+                                      {% set nbr = 2 %}
+                                  {% endif %}
+                                 {% endif %}     
+                           {% endfor %}
+                           </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-sm-6 mb-3">
+                  <div class="card h-100">
+                    <div class="card-body text-center">
+                      <h6 class="d-flex align-items-center mb-3"><a  class="annonceprofil" href="{{ path('profilAnnonceTrouve') }}"><i class="material-icons text-info mr-2">Mes annonces Trouvé</i></a></h6>
+                      <small>{{nombreTrouveur}}</small>
+                      <div class= "container-fluid">
+                         {% set nbr = 1  %}
+                          <div class="card-header row d-flex flex-wrap">
+                           {% for annonceTrouve in annoncesTrouve %}
+                                 {% if null != annonceTrouve.photo %}
+                                    {% if nbr < 3  %}
+                                      <div class="text-center tailleImgProfil  pb-3">
+                                           <img style="width:150px" src="{{ vich_uploader_asset(annonceTrouve) }}" alt="illustration">
+                                      </div>
+                                      {% set nbr = nbr + 1  %}
+                                       {% else %}
+                                   </div>
+                                    <div class="card-header row d-flex flex-wrap">
+                                         <div class="text-center tailleImgProfil  pb-3">
+                                           <img style="width:150px" src="{{ vich_uploader_asset(annonceTrouve) }}" alt="illustration">
+                                         </div>
+                                      {% set nbr = 2 %}
+                                  {% endif %}
+                                 {% endif %}     
+                           {% endfor %}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+    
+
+{% endblock %}

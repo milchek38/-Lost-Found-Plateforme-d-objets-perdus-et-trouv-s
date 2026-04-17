@@ -1,0 +1,84 @@
+{% extends "base.html.twig" %}
+
+{% block title %} {{ parent() }} | Boite de Messagerie{% endblock %}
+
+{% block body %}
+    <h1 class="text-center mb-4"> Boite de Messagerie</h1>
+    
+    <div class="row justify-content-center text-center">
+
+     {% if null != annonceRecherche %}
+      {% for idTransaction  , annonce in annonceRecherche %}
+        <div class="col-md-2 mt-3 card-deck ">
+          <div class="card cardMessage ">
+            <p>n°{{ annonce.id }}</p>
+            <div class="card-body ">
+                {% if annonce.titre is defined %}
+                    <h5 class="card-title">{{ annonce.titre }}</h5>
+                {% endif %}
+                {% if annonce.adresseLieu is defined %}
+                    <h5>{{ annonce.adresseLieu}}</h5>
+                {% endif %}
+                {% if annonce.pays is defined %}
+                    <p>{{annonce.pays}}</p>
+                {% endif %}
+                {% if annonce.prix is defined %}
+                    <p>{{annonce.prix}} €</p>
+                {% endif %}
+                <div class="d-flex justify-content-between">
+                    {% if annonce.datePublication is defined %}
+                        <p class="card-text"><small class="text-muted">{{ "Publié le " ~ annonce.datePublication|date("d m Y à H:i:s") }}</small></p>
+                    {% endif %}
+                </div>  
+                    <a href="{{ path('app_interMessage', {'idTransaction': idTransaction } ) }}">Envoyer un message pour cette annonce</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+  {% endif %} 
+
+
+
+     {# ----------------------------------------- if transaction trouve #}
+
+
+      {% if null != annonceTrouve %}
+       {% for idTransaction, annonce in annonceTrouve %}
+        <div class="col-md-2 mt-3 card-deck">
+          <div class="card cardMessage">
+            <p>n°{{ annonce.id }}</p>
+            <div class="card-body">
+                {% if annonce.titre is defined %}
+                    <h5 class="card-title">{{ annonce.titre }}</h5>
+                {% endif %}
+                {% if annonce.adresseLieu is defined %}
+                    <h5>{{ annonce.adresseLieu}}</h5>
+                {% endif %}
+                {% if annonce.pays is defined %}
+                    <p>{{annonce.pays}}</p>
+                {% endif %}
+                {% if annonce.prix is defined %}
+                    <p>{{annonce.prix}} €</p>
+                {% endif %}
+                {# <p class="card-text">{{ annonce.texte|u.truncate(50, '...', false) }}</p> #}
+                <div class="d-flex justify-content-between">
+                    {% if annonce.datePublication is defined %}
+                        <p class="card-text"><small class="text-muted">{{ "Publié le " ~ annonce.datePublication|date("d m Y à H:i:s") }}</small></p>
+                    {% endif %}
+                </div>  
+                    {# <a href="{{ path('app_message', {'idTransaction':notification.idTransaction, 'idNotif':notification.id  } ) }}">Voir la page de mise en relation  </a>  #}
+
+                     <a href="{{ path('app_interMessage', {'idTransaction': idTransaction, 'idAnnonce': annonce.id } ) }}">Envoyer un message pour cette annonce</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+  {% endif %} 
+
+     </div> 
+
+
+
+
+
+{% endblock %}

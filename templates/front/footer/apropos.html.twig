@@ -1,0 +1,16 @@
+{% extends "base.html.twig" %}
+
+{% block title %} {{ parent() }} | A propos{% endblock %}
+
+{% block body %}
+
+	<main class="about">
+		<h1>À propos de notre site</h1>
+		<p>Notre site permet à ses utilisateurs de publier des annonces pour des objets perdus ou trouvés, des cartes de crédit, des animaux ou des cartes d'identité, etc. Les utilisateurs peuvent également indiquer un prix pour récompenser les personnes qui retrouvent leurs objets perdus ou qui les cherchent.</p>
+		<p>Notre équipe est composée de 1 fondateur : Chekim Bouaichaoui et co-fondateur Gilles Ros. Nous avons travaillé ensemble pour créer ce site web et le rendre accessible à tous. Nous espérons que notre plateforme permettra à de nombreuses personnes de retrouver leurs objets perdus et de récupérer des informations importantes.</p>
+		<p>Si vous avez des questions ou des commentaires, n'hésitez pas à nous contacter à l'aide du formulaire de contact sur notre site.</p>
+        <a class="btn btn-primary"href="{{ path('app_contact_new') }}">Contact</a>
+	</main>
+
+
+{% endblock %}

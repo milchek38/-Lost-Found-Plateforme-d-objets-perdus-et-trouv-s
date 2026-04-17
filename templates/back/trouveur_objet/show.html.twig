@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Trouveur D'Objet{% endblock %}
+
+{% block body %}
+    <h1>Trouveur D'Objet</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ trouveur_objet.id }}</td>
+            </tr>
+            <tr>
+                <th>IdUser</th>
+                <td>{{ trouveur_objet.IdUser.id }}</td>
+            </tr>
+            <tr>
+                <th>email</th>
+                <td>{{ trouveur_objet.IdUser.email }}</td>
+            </tr>
+            <tr>
+                <th>Rib</th>
+                <td>{{ trouveur_objet.rib }}</td>
+            </tr>
+            <tr>
+                <th>Pays</th>
+                <td>{{ trouveur_objet.pays }}</td>
+            </tr>
+            <tr>
+                <th>Rue</th>
+                <td>{{ trouveur_objet.rue }}</td>
+            </tr>
+            <tr>
+                <th>Ville</th>
+                <td>{{ trouveur_objet.ville }}</td>
+            </tr>
+            <tr>
+                <th>Code Postal</th>
+                <td>{{ trouveur_objet.codePostal }}</td>
+            </tr>
+        </tbody>
+    </table>
+   
+   <div class="d-flex justify-content-start mb-4 ms-2">
+    <a  class="btn btn-primary"href="{{ path('app_trouveur_objet_index') }}">retour a la liste</a>
+   </div>
+
+   <div class="d-flex justify-content-start mt-2 mb-4 ms-2">
+    <a class="btn btn-info"href="{{ path('app_trouveur_objet_edit', {'id': trouveur_objet.id}) }}">éditer</a>
+   </div>
+   
+     <div class="d-flex justify-content-center mb-4 ms-2">
+      {{ include('back/trouveur_objet/_delete_form.html.twig') }}
+     </div>
+     
+{% endblock %}

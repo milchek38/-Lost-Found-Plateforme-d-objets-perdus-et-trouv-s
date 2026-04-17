@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ parent() }} | Nouvelle Notification{% endblock %}
+
+{% block body %}
+     <h1 class="text-center mt-5">Créer une  Notification</h1>
+ 
+    <div class="col-6 mx-auto">
+    {{ include('back/notification_back/_form.html.twig') }}
+    </div>
+    <a class="btn btn-primary ms-2" href="{{ path('app_notification_back_index') }}">Retour à la liste</a>
+{% endblock %}

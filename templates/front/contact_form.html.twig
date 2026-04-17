@@ -1,0 +1,8 @@
+
+ <div class="col-5 mx-auto">
+   {{ form_start(form) }}
+   {{ form_row(form._token) }} {# Ajouter un champ CSRF #}
+     {{ form_widget(form) }}
+     <button class="btn  btn-success">{{ button_label|default('Sauvegarder') }}</button>
+  {{ form_end(form) }}
+ </div>

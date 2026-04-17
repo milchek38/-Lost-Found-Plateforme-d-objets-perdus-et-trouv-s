@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ parent() }} | Nouvelle Catégorie{% endblock %}
+
+{% block body %}
+    <h1 class="text-center mt-5">Créer une nouvelle Catégorie</h1>
+    <div class="col-6 mx-auto">
+    {{ include('back/categorie/_form.html.twig') }}
+    </div>
+    <a class="btn btn-primary ms-2" href="{{ path('app_categorie_index') }}">Retour a la liste</a>
+{% endblock %}

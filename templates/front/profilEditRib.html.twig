@@ -1,0 +1,16 @@
+{% extends "base.html.twig" %}
+
+{% block title %} {{ parent() }} | Modifier votre Rib {% endblock %}
+
+{% block body %}
+    <h1 class="text-center mt-5">Formulaire de modification de Rib</h1>
+    <div class="col-5 mx-auto">
+        {{ form_start(ProfilEditRib) }}
+        {{ form_row(ProfilEditRib._token) }} {# Ajouter un champ CSRF #}
+            {{ form_widget(ProfilEditRib) }}
+            <div class="d-flex justify-content-center">
+                <button class="btn btn-primary">Modifier</button>
+            </div>
+        {{ form_end(ProfilEditRib) }}
+    </div>
+{% endblock %}

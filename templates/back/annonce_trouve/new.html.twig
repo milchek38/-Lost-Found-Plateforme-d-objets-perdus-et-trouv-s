@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ parent() }} | Nouvelle Annonce Trouvé{% endblock %}
+
+{% block body %}
+    <h1 class="text-center mt-3">Créer une nouvelle Annonce</h1>
+    <div class="col-5 mx-auto">
+       {{ include('back/annonce_trouve/_form.html.twig') }}
+       <a href="{{ path('app_annonce_trouve_index') }}">retour a la liste</a>
+    </div>
+{% endblock %}

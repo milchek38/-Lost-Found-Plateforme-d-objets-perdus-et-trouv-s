@@ -1,0 +1,77 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ parent() }} | l'Annonce  de Recherche{% endblock %}
+
+
+{% block body %}
+    <h1>l'Annonce de Recherche</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ annonce_recherche.id }}</td>
+            </tr>
+
+             <tr>
+                <th>Id User</th>
+                <td>{{ annonce_recherche.demandeurObjet.idUser.id }}</td>
+            </tr>
+
+              <tr>
+                <th>email</th>
+                <td>{{ annonce_recherche.demandeurObjet.idUser.email }}</td>
+            </tr>
+
+
+              <tr>
+                <th>Titre</th>
+                <td>{{ annonce_recherche.titre }}</td>
+            </tr>
+            <tr>
+                <th>l'Adresse du Lieu</th>
+                <td>{{ annonce_recherche.adresseLieu }}</td>
+            </tr>
+            <tr>
+                <th>Département</th>
+                <td>{{annonce_recherche.departement }}</td>
+            </tr>
+            <tr>
+                <th>Pays</th>
+                <td>{{annonce_recherche.pays }}</td>
+            </tr>
+            <tr>
+                <th>Texte</th>
+                <td>{{ annonce_recherche.texte|nl2br}}</td>
+            </tr>
+            <tr>
+                <th>Photo</th>
+                 {% if null != annonce_recherche.photo %}
+                <td> <img src="{{ vich_uploader_asset(annonce_recherche) }}" class="img-fluid" alt="photo" style="max-height:500px"></td>
+                 {% else %}
+                  <td> Vous n'avez fourni aucune photo</td>     
+                 {% endif %}
+            </tr>
+            <tr>
+                <th>Date de Publication</th>
+                <td>{{ annonce_recherche.datePublication ? annonce_recherche.datePublication|date('d-m-Y H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Prix</th>
+                <td>{{ annonce_recherche.prix }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="d-flex justify-content-start mb-4 ms-2">
+     <a class="btn btn-primary " href="{{ path('app_annonce_recherche_index') }}">Retour a la liste</a>
+    </div>
+
+    <div class="d-flex justify-content-start mt-2 mb-4 ms-2">
+     <a class="btn btn-info" href="{{ path('app_annonce_recherche_edit', {'id': annonce_recherche.id}) }}">éditer</a>
+    </div>
+
+    <div class="d-flex justify-content-center mb-4 ms-2">
+    {{ include('back/annonce_recherche/_delete_form.html.twig') }}
+    </div>
+{% endblock %}

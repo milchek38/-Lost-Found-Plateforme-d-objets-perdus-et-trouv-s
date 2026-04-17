@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ parent() }} | Contact{% endblock %}
+
+{% block body %}
+    <h1>Contact</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ contact.id }}</td>
+            </tr>
+            <tr>
+                <th>Nom</th>
+                <td>{{ contact.nom }}</td>
+            </tr>
+            <tr>
+                <th>Prenom</th>
+                <td>{{ contact.prenom }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td>{{ contact.email }}</td>
+            </tr>
+            <tr>
+                <th>Objet</th>
+                <td>{{ contact.objet }}</td>
+            </tr>
+            <tr>
+                <th>Message</th>
+                <td>{{ contact.message|nl2br }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+        <a class="btn btn-primary mb-3" href="{{ path('app_contact_index') }}">Retour a la liste</a>
+     
+      <div class="d-flex justify-content-center">
+                 {{ include('back/contact/_delete_form.html.twig') }}
+     </div>
+
+{% endblock %}

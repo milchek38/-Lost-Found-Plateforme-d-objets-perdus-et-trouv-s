@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ parent() }} | Index des Utilisateurs{% endblock %}
+{% block body %}
+    <h1>Index des Utilisateurs</h1>
+
+    
+         {% for type, message in app.flashes %}
+          <div class="alert alert-{{type}} col-5 mx-auto text-center">
+            {{ message[0] }}
+          </div>
+        {% endfor %}
+
+       <form action="{{ path('app_user_index') }}" method="POST">
+        <div class="form-group m-2">
+            <label for="user_id">Rechercher par ID:</label>
+            <input type="number" class="form-control" id="user_id" name="user_id"  required>
+        </div>
+        <div class="d-flex justify-content-center">
+                  <button type="submit" class="btn btn-primary">Rechercher</button>
+        </div>
+      </form>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Email</th>
+                <th>Roles</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Pseudo</th>
+                <th>Date de Naissance</th>
+                <th>Photo de Profil</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for user in pagination %}
+            <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.roles ? user.roles|json_encode : '' }}</td>
+                <td>{{ user.nom }}</td>
+                <td>{{ user.prenom }}</td>
+                <td>{{ user.pseudo }}</td>
+                <td>{{ user.dateNaissance ? user.dateNaissance|date('Y-m-d') : '' }}</td>
+                <td>{{ user.photoProfil }}</td> 
+                <td>
+                    <a href="{{ path('app_user_show', {'id': user.id}) }}">voir</a>
+                    <a href="{{ path('app_user_edit', {'id': user.id}) }}">editer</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="10">pas d'enregistrements</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+     <nav class="mt-5 ">
+     {% if pagination.getTotalItemCount > 0 %}
+      <ul class="pagination">
+          {{ knp_pagination_render(pagination) }}
+       </ul>
+      {% endif %}
+    </nav>
+
+    <a href="{{ path('app_user_new') }}">Créer un nouvel utilisateur</a>
+{% endblock %}

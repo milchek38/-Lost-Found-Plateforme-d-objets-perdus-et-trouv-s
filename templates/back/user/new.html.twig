@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ parent() }} | Créer Utilisateur{% endblock %}
+{% block body %}
+    <h1 class="text-center mt-5">Créer un nouvel Utilisateur</h1>
+    <div class="col-6 mx-auto">
+     {{ include('back/user/_form.html.twig') }}
+    </div>
+    <a href="{{ path('app_user_index') }}">retour a la liste</a>
+{% endblock %}

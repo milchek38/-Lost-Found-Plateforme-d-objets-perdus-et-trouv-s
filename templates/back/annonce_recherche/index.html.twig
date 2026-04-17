@@ -1,0 +1,80 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ parent() }} | Index des Annonces Rechercher{% endblock %}
+
+{% block body %}
+    <h1 class="text-center mt-3">Index des Annonces Rechercher</h1>
+
+     
+         {% for type, message in app.flashes %}
+           <div class="alert alert-{{type}} col-5 mx-auto text-center">
+             {{ message[0] }}
+           </div>
+         {% endfor %}
+
+    
+       <form action="{{ path('app_annonce_recherche_index') }}" method="POST">
+        <div class="form-group m-2">
+            <label for="annonceRecherche_id">Rechercher par ID:</label>
+            <input type="number" class="form-control" id="annonceRecherche_id" name="annonceRecherche_id"  required>
+        </div>
+        <div class="d-flex justify-content-center">
+                  <button type="submit" class="btn btn-primary">Rechercher</button>
+        </div>
+    </form>
+
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>IdUser</th>
+                <th>Pseudo</th>
+                <th>Titre</th>
+                <th>Adresse du Lieu</th>
+                <th>Département</th>
+                <th>Pays</th>
+                <th>Texte</th>
+                <th>Photo</th>
+                <th>Date de Publication</th>
+                <th>Prix</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for annonce_recherche in pagination %}
+            <tr>
+                <td>{{ annonce_recherche.id }}</td>
+                <td>{{annonce_recherche.demandeurObjet.idUser.id}}</td>
+                <td>{{annonce_recherche.demandeurObjet.idUser.pseudo}}</td>
+                <td>{{annonce_recherche.titre}}</td>
+                <td>{{ annonce_recherche.adresseLieu }}</td>
+                <td>{{ annonce_recherche.departement }}</td>
+                <td>{{ annonce_recherche.pays }}</td>
+                <td>{{ annonce_recherche.texte|u.truncate(30, '...', false) }}</td>
+                <td>{{ annonce_recherche.photo }}</td>
+                <td>{{ annonce_recherche.datePublication ? annonce_recherche.datePublication|date('d-m-Y H:i:s') : '' }}</td>
+                <td>{{ annonce_recherche.prix }}</td>
+                <td>
+                    <a href="{{ path('app_annonce_recherche_show', {'id': annonce_recherche.id}) }}">voir</a>
+                    <a href="{{ path('app_annonce_recherche_edit', {'id': annonce_recherche.id}) }}">éditer</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">pas d'enregistrement</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <nav class="mt-5 ">
+     {% if pagination.getTotalItemCount > 0 %}
+      <ul class="pagination">
+          {{ knp_pagination_render(pagination) }}
+       </ul>
+      {% endif %}
+    </nav>
+
+    <a href="{{ path('app_annonce_recherche_new') }}">Créer une nouvelle annonce</a>
+{% endblock %}

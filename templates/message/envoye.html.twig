@@ -1,0 +1,73 @@
+{% extends 'base.html.twig' %}
+
+        {% block stylesheets %}
+          <link rel="stylesheet" href="{{asset("css/style5.css")}}">
+        {% endblock %}
+
+{% block title %}Messages Envoyés{% endblock %}
+
+{% block body %}
+
+<section class="container">
+   <div class="row colume ">
+       <div class="col-12">
+          <h1>Messagerie</h1>
+          <h2>Boite de messages Envoyés</h2>
+          <p>Vous avez envoyé {{ app.user.messages|length }} messages</p>
+        </div>
+        {% for message in app.user.messages %}
+         <hr>
+           {% if null != message.transaction.annonceRecherche %}
+           <p>Annonce Recherche numéro ({{message.transaction.annonceRecherche.id}}) </p> 
+           <div class="d-flex justify-content-around">
+               <p>A: {{ message.idDestinataire.email }}</p>
+               <p>Message : {{ message.messageContenu|nl2br}}</p> 
+               <p>Date : {{ message.messageDate|date("d/m/Y H:i:s") }}</p>
+           </div>
+          <hr>
+           {% else %}
+            <p>Annonce Trouve numéro ({{transaction.annonceTrouve.id}}) </p>
+              <div class="d-flex justify-content-around p ">
+                 <p>A: {{ message.idDestinataire.email }}</p> <br> 
+                 <p class="contenu">Message : {{ message.messageContenu|nl2br}}</p> 
+                 <p class="p" >Date : {{ message.messageDate|date("d/m/Y H:i:s") }}</p>
+              </div>
+    </div>    
+    <hr>
+
+         {% endif %}
+        {% endfor %}
+        <div class="col">
+            <a class="btn btn-primary" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
+              Voir mes dossiers
+            </a>
+          </div>
+       </div>
+   </div>
+</section>
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+  <div class="offcanvas-header">
+    <h2 class="offcanvas-title" id="offcanvasExampleLabel">Mes dossiers</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+     <div class="list-group">
+         <a href="{{ path("app_message" ,{'idTransaction':notification.idTransaction, 'idNotif':notification.id  }) }}" class="list-group-item list-group-item-action ">Accueil</a>
+     </div>
+      <div class="list-group">
+         <a href="{{ path("app_messageProfil") }}" class="list-group-item list-group-item-action "> choisir pour quelle annonce envoyer votre message</a>
+     </div>
+     <div class="list-group">
+         <a href="{{ path("envoye", {'idTransaction':notification.idTransaction, 'idNotif':notification.id  }) }}" class="list-group-item list-group-item-action active">Boite de mes Messages envoyés</a>
+     </div>
+       <div class="list-group">
+         <a href="{{ path("reception", {'idTransaction':notification.idTransaction, 'idNotif':notification.id  }) }}" class="list-group-item list-group-item-action ">Boite de réception</a>
+     </div>
+     <div class="list-group">
+         <a href="{{ path("send" ,{'idTransaction':notification.idTransaction, 'idNotif':notification.id  })  }}" class="list-group-item list-group-item-action">Envoyer</a>
+     </div>
+  </div>
+</div>
+
+{% endblock %}

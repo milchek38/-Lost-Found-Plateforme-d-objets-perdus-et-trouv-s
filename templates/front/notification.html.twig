@@ -1,0 +1,50 @@
+{% extends "base.html.twig" %}
+
+{% block title %} {{ parent() }} | les Notifications{% endblock %}
+
+{% block body %}
+
+    <h1 class="text-center mb-4"> Les Notifications</h1>
+    <div class="d-flex flex-column align-items-center justify-content-center text-center">
+       {% for notification in notifications %}
+          <div class="col-md-3 mt-3">
+            <div class="card">
+                  <div class="card-header">
+                        <div  class="text-center">
+                           <img src="{{ asset("images/cloche.png") }}" alt="une cloche" class="card-img-top ;" id="imgCloche">
+                        </div>
+                   </div>
+            <div class="card-body">
+                <h5 class="card-title"> Notification </h5>
+                <p class="card-text">{{ notification.contenu |nl2br}}</p>
+                <div class="d-flex justify-content-between">
+                    <p class="card-text"><small class="text-muted">{{ "envoyé le " ~ notification.dateDenvoi|date("d m Y à H:i:s") }}</small></p>
+                </div>    
+            </div>
+            <div class="card-footer">
+                     {% if notification.typeNotif == 'demande de paiement' %}
+                           {# <pre>
+                              {{ dump(notification) }}
+                           </pre> #}
+                           {# rajout du champ ,idExpediteur:notification.idExpediteu *   potentiellement se qui ne vas pas  #}
+                             <a href="{{ path('app_paiement', {'id':notification.numeroAnnonceRecherche, 'idExpediteur':notification.idExpediteur})   }}">Voir les détails de la demande de paiement</a> 
+
+                          {% elseif notification.typeNotif =='information de paiement effectué' %}
+                          
+                          <a href="{{ path('app_validation', {'id':notification.idTransaction, 'idExpediteur':notification.idExpediteur})   }}">Voir la page de validation </a> 
+
+                          {% elseif notification.typeNotif =='information de  mise en relation'%}
+                                  <a href="{{ path('app_message', {'idTransaction':notification.idTransaction, 'idNotif':notification.id  } ) }}">Voir la page de mise en relation  </a> 
+                           {% elseif notification.typeNotif == 'information Administrateur'%}
+                                 <a href="{{ path('app_contact_new') }}"> Contactez Nous </a>                  
+                      {% endif %}
+                 {# <a href="{{ path('voir_annonceRecherche', {id:annonceRecherche.id}) }}">Voir la suite</a>  #}
+            </div>
+         </div>
+        </div>
+     {% endfor %}
+     </div> 
+
+
+
+{% endblock %}

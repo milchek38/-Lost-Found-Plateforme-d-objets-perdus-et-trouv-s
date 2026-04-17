@@ -1,0 +1,118 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ parent() }} |  Index des Transactions Archivées {% endblock %}
+
+{% block body %}
+    <h1>Index des Transactions Archivées</h1>
+
+       {% for type, message in app.flashes %}
+          <div class="alert alert-{{type}} col-5 mx-auto text-center">
+            {{ message[0] }}
+          </div>
+        {% endfor %}
+    
+       <form action="{{ path('app_transaction_archives') }}" method="POST">
+        <div class="form-group m-2">
+            <label for="transactionArchive_id">Rechercher par ID:</label>
+            <input type="number" class="form-control" id="transactionArchive_id" name="transactionArchive_id"  required>
+        </div>
+        <div class="d-flex justify-content-center">
+                  <button type="submit" class="btn btn-primary">Rechercher</button>
+        </div>
+    </form>
+   
+    {% set nbTransactionsArchivees = 0 %}
+
+  {% for transaction in transactions %}
+         {% set nbTransactionsArchivees = nbTransactionsArchivees + 1 %}
+    {# ... Le reste du code de la boucle "for" existante ... #}
+  {% endfor %}
+    
+
+
+  <a href="{{ path('app_transaction_back_totaletransation') }}"target="_blank" rel="noopener noreferrer"><p class="m-2"> le Nombre Total de transactions Archivées: {{ nbTransactionsArchivees }}</p></a>
+   <a href="{{ path('app_transaction_back_index') }}"> <p class="m-2">Transactions  index</p> </a>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>email de l'auteur</th>
+                <th>email de la personne à payer</th>
+                <th>email de la personne qui a payé </th>
+                <th>Id Annnonce Recherche</th>       
+                <th>Id Annnonce Trouve</th>   
+                <th>Statut</th>
+                <th>Date De Transaction</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for transaction in transactions %}
+            <tr>
+                <td>{{ transaction.id }}</td>
+                {% if null != transaction.AnnonceRecherche %}
+                     <td>{{ transaction.AnnonceRecherche.demandeurObjet.idUser.email}}</td>
+                {% elseif null != transaction.AnnonceTrouve %}
+                     <td>{{ transaction.AnnonceTrouve.trouveurObjet.idUser.email}}</td>
+                {% else %}
+                     <td></td>
+                {% endif %}   
+                
+                
+               {% if transaction.statut ==  'Validé' or transaction.statut == 'Archivé' %}
+                   {% if  null != transaction.AnnonceRecherche%}
+                        <td>{{transaction.idUser.email}}</td>
+                   {% else %}
+                        <td>{{transaction.annonceTrouve.trouveurObjet.idUser.email}}</td>
+                   {% endif %}
+               {% else %} 
+                        <td></td>      
+               {% endif %}
+
+              {% if transaction.statut == 'Validé' or transaction.statut == 'Archivé' %}
+
+                {% if null != transaction.AnnonceTrouve%}
+                    <td>{{transaction.idUser.email}}</td>
+                {% else %}
+                    <td>{{transaction.annonceRecherche.demandeurObjet.idUser.email}}</td>
+                {% endif %}
+              {% else %}
+                <td></td>   
+               
+               {% endif %}
+               
+               
+               
+                {% if null != transaction.AnnonceRecherche %}
+                     <td>{{ transaction.AnnonceRecherche.id}}</td>
+                      <td></td>
+                {% elseif null != transaction.AnnonceTrouve %}
+                     <td></td>
+                     <td>{{ transaction.AnnonceTrouve.id}}</td>
+                {% else %}
+                     <td></td>
+                {% endif %}  
+                         
+                <td>{{ transaction.statut }}</td>
+                <td>{{ transaction.dateDeTransaction ? transaction.dateDeTransaction|date('d-m-Y H:i:s') : '' }}</td>
+                <td>
+                    <a href="{{ path('app_transaction_back_show_archive', {'id': transaction.id}) }}">voir</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4">Pas d'enregistrement</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+     <nav class="mt-5 ">
+      {% if pagination.getTotalItemCount > 0 %}
+      <ul class="pagination">
+          {{ knp_pagination_render(pagination) }}
+       </ul>
+      {% endif %}
+    </nav> 
+
+{% endblock %}

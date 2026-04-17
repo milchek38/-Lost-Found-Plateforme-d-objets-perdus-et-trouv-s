@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Editer un  Trouveur Objet{% endblock %}
+
+{% block body %}
+    <h1>Editer un  Trouveur Objet</h1>
+
+    <div class="d-flex justify-content-start mb-4 ms-2">
+    {{ include('back/trouveur_objet/_form.html.twig', {'button_label': 'Mise a jour'}) }}
+    </div>
+
+    <div class="d-flex justify-content-start mt-2 mb-4 ms-2">
+     <a class="btn btn-info" href="{{ path('app_trouveur_objet_index') }}">retour a la liste</a>
+   </div>
+
+    <div class="d-flex justify-content-center mb-4 ms-2">
+    {{ include('back/trouveur_objet/_delete_form.html.twig') }}
+    </div>
+{% endblock %}

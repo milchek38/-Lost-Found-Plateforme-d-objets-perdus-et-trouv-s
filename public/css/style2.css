@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@700&family=Poppins:wght@400;500;600&display=swap');
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+ 
+  
+ }
+
+  /* ===== Scrollbar CSS ===== */
+  /* Firefox */
+ 
+
+  /* Chrome, Edge, and Safari */
+  /* ::-webkit-scrollbar {
+    width: 16px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #ffffff;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #43dddf;
+    border-radius: 10px;
+    border: 3px solid #ffffff;
+  } */
+
+body{
+ margin: 0;
+ padding: 0;
+ background: linear-gradient(120deg,#2980b9, #8e44ad);
+ height: 100vh;
+ overflow: auto;
+
+ /* ===== Scrollbar CSS ===== */
+  /* Firefox */
+    scrollbar-width: auto;
+    scrollbar-color: #43dddf #ffffff;
+
+  /* Chrome, Edge, and Safari */
+  ::-webkit-scrollbar {
+    width: 16px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #ffffff;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #43dddf;
+    border-radius: 10px;
+    border: 3px solid #ffffff;
+  }
+
+}
+
+
+
+
+section {
+  margin-top: -180px;
+
+}
+
+.img-connexoint  img{
+ width:150px;
+}
+
+.img-connexoint {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+   margin-left: 10px;
+}
+
+.bg-gradient{
+   background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(9,121,84,1) 0%, rgba(0,212,255,1) 46%);
+}
+
+
+/* media */
+
+@media only screen and (max-width: 968px) {
+
+
+   section {
+    margin-top: -220px;
+  
+  }
+
+
+  
+}
+
+
+@media only screen and (max-width: 768px) {
+
+
+
+   section {
+    margin-top: -220px;
+  
+  }
+
+
+  
+}
+
+
+@media only screen and (max-height: 705px) {
+  body{
+    scroll-behavior: auto;
+    overflow: auto; /* Ajout de la barre de défilement */
+  }
+  
+
+  .img-connexoint {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  
+
+}
+
+
+
+
+
+
+
+
+

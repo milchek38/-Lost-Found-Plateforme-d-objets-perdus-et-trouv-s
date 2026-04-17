@@ -1,0 +1,25 @@
+
+ {% extends "base.html.twig" %}
+
+{% block title %} {{ parent() }} | {% endblock %}
+ 
+{% block body %}
+
+     <h1 class="text-center mt-5"> Nouvelle Annonce d'Objet Recherché </h1>
+     
+     <div class="col-6 mx-auto">
+         <div id="image-preview"></div>
+         <div class="preview-images-zone"></div>
+        {{ form_start(formRecherche) }}
+         {{ form_row(formRecherche._token) }} {# Ajouter un champ CSRF #}
+            {{ form_widget(formRecherche) }}
+            <div class="d-flex justify-content-center">
+                <button class="btn btn-primary">Ajouter</button>
+            </div>
+    </div>  
+{% endblock %} 
+
+
+
+
+

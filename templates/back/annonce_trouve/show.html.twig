@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ parent() }} | Annonce Trouvé{% endblock %}
+
+{% block body %}
+    <h1 class="text-center">les Annonces des objets Trouvés</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ annonce_trouve.id }}</td>
+            </tr>
+            <tr>
+                <th>Id User</th>
+                <td>{{ annonce_trouve.trouveurObjet.idUser.id}}</td>
+            </tr>
+            <tr>
+                <th>email</th>
+                <td>{{ annonce_trouve.trouveurObjet.idUser.email}}</td>
+            </tr>
+            <tr>
+                <th>Titre</th>
+                <td>{{ annonce_trouve.titre }}</td>
+            </tr>
+            <tr>
+                <th>Adresse du Lieu trouvé</th>
+                <td>{{ annonce_trouve.adresseLieu }}</td>
+            </tr>
+            <tr>
+                <th>Texte</th>
+                <td>{{ annonce_trouve.text|nl2br }}</td>
+            </tr>
+            <tr>
+                <th>Photo</th>
+                <td>
+                      {% if null != annonce_trouve.photo %}
+                          <div class="text-center">
+                             <img src="{{ vich_uploader_asset(annonce_trouve) }}" class="rounded-circle" alt="photo" style="max-height:300px">
+                          </div>
+                      {% endif %}
+                </td>
+            </tr>
+            {# <tr>
+                <th>Maj</th>
+                <td>{{ annonce_trouve.maj ? annonce_trouve.maj|date('Y-m-d H:i:s') : '' }}</td>
+            </tr> #}
+            <tr>
+                <th>Date de Publication</th>
+                <td>{{ annonce_trouve.datePublication ? annonce_trouve.datePublication|date('Y-m-d H:i:s') : '' }}</td>
+            </tr>
+            <tr>
+                <th>Prix</th>
+                <td>{{ annonce_trouve.prix }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="d-flex justify-content-start mb-4 ms-2">
+       <a class="btn btn-info"href="{{ path('app_annonce_trouve_index') }}">Retour a la liste</a>
+    </div>
+
+    <div class="d-flex justify-content-start mt-2 mb-4 ms-2">
+      <a  class="btn btn-primary"href="{{ path('app_annonce_trouve_edit', {'id': annonce_trouve.id}) }}">editer</a>
+    </div>
+
+    <div class="d-flex justify-content-center mb-4 ms-2">
+     {{ include('back/annonce_trouve/_delete_form.html.twig') }}
+    </div>
+
+{% endblock %}

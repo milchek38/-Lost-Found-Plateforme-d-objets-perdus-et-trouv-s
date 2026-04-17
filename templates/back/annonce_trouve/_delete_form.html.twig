@@ -1,0 +1,4 @@
+<form method="post" action="{{ path('app_annonce_trouve_delete', {'id': annonce_trouve.id}) }}" onsubmit="return confirm('étes vous sur de vouloir supprimer?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ annonce_trouve.id) }}">
+    <button class="btn btn-danger">Supprimer</button>
+</form>

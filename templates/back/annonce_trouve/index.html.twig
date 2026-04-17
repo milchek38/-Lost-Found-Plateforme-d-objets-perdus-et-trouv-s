@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ parent() }} | Index des Annonces Trouvé{% endblock %}
+
+
+{% block body %}
+    <h1 class="text-center mt-3">Index des Annonces Trouvé </h1>
+
+         {% for type, message in app.flashes %}
+           <div class="alert alert-{{type}} col-5 mx-auto text-center">
+             {{ message[0] }}
+            </div>
+        {% endfor %}
+
+       <form action="{{ path('app_annonce_trouve_index') }}" method="POST">
+        <div class="form-group m-2">
+            <label for="annonceTrouve_id">Rechercher par ID:</label>
+            <input type="number" class="form-control" id="annonceTrouve_id" name="annonceTrouve_id"  required>
+        </div>
+        <div class="d-flex justify-content-center">
+                  <button type="submit" class="btn btn-primary">Rechercher</button>
+        </div>
+      </form>
+
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>IdUser</th>
+                <th>Pseudo</th>
+                <th>Titre</th>
+                <th>Text</th>
+                <th>Adresse du Lieu où il a été retrouvé</th> 
+                <th>Photo</th>
+                <th>Date de Publication</th>
+                <th>Prix</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for annonce_trouve in pagination %}
+            <tr>
+                <td>{{ annonce_trouve.id }}</td>
+                <td>{{ annonce_trouve.trouveurObjet.idUser.id}}</td>
+                <td>{{ annonce_trouve.trouveurObjet.idUser.pseudo}}</td>
+                <td>{{ annonce_trouve.titre }}</td>
+                <td>{{ annonce_trouve.text|u.truncate(30, '...', false) }}</td>
+                <td>{{ annonce_trouve.adresseLieu }}</td>
+                <td>
+                     {% if null != annonce_trouve.photo %}
+                       <div class="text-center">
+                          <img src="{{ vich_uploader_asset(annonce_trouve) }}" class="rounded-circle" alt="photo" style="max-height:150px">
+                       </div>
+                     {% endif %}
+                </td>
+              
+                {# <td>{{ annonce_trouve.maj ? annonce_trouve.maj|date('Y-m-d H:i:s') : '' }}</td> #}
+                <td>{{ annonce_trouve.datePublication ? annonce_trouve.datePublication|date('Y-m-d H:i:s') : '' }}</td>
+                <td>{{ annonce_trouve.prix }}</td>
+                <td>
+                    <a href="{{ path('app_annonce_trouve_show', {'id': annonce_trouve.id}) }}">voir</a>
+                    <a href="{{ path('app_annonce_trouve_edit', {'id': annonce_trouve.id}) }}">éditer</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9">Pas d'enregistrement</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    
+    <nav class="mt-5 ">
+     {% if pagination.getTotalItemCount > 0 %}
+      <ul class="pagination">
+          {{ knp_pagination_render(pagination) }}
+       </ul>
+      {% endif %}
+    </nav>
+
+    <a href="{{ path('app_annonce_trouve_new') }}">Créer Nouvelle Annonce</a>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Trouveur Objet index{% endblock %}
+
+{% block body %}
+    <h1>Trouveur D'Objet index</h1>
+
+    
+         {% for type, message in app.flashes %}
+           <div class="alert alert-{{type}} col-5 mx-auto text-center">
+             {{ message[0] }}
+           </div>
+         {% endfor %}
+
+       <form action="{{ path('app_trouveur_objet_index') }}" method="POST">
+        <div class="form-group m-2">
+            <label for="trouveurObjet_id">Rechercher par ID:</label>
+            <input type="number" class="form-control" id="trouveurObjet_id" name="trouveurObjet_id"  required>
+        </div>
+        <div class="d-flex justify-content-center">
+                  <button type="submit" class="btn btn-primary">Rechercher</button>
+        </div>
+    </form>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Id User</th>
+                <th>email</th>
+                <th>Rib</th>
+                <th>Pays</th>
+                <th>Rue</th>
+                <th>Ville</th>
+                <th>Code Postal</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for trouveur_objet in pagination %}
+            <tr>
+                <td>{{ trouveur_objet.id }}</td>
+                <td>{{ trouveur_objet.IdUser.id }}</td>
+                <td>{{ trouveur_objet.IdUser.email}}</td>
+                <td>{{ trouveur_objet.rib }}</td>
+                <td>{{ trouveur_objet.pays }}</td>
+                <td>{{ trouveur_objet.rue }}</td>
+                <td>{{ trouveur_objet.ville }}</td>
+                <td>{{ trouveur_objet.codePostal }}</td>
+                <td>
+                    <a href="{{ path('app_trouveur_objet_show', {'id': trouveur_objet.id}) }}">voir</a>
+                    <a href="{{ path('app_trouveur_objet_edit', {'id': trouveur_objet.id}) }}">éditer</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">aucun enregistrement</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+     <nav class="mt-5 ">
+     {% if pagination.getTotalItemCount > 0 %}
+      <ul class="pagination">
+          {{ knp_pagination_render(pagination) }}
+       </ul>
+      {% endif %}
+    </nav>
+    
+{% endblock %}

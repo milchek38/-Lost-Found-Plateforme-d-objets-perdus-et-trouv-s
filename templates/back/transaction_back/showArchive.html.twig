@@ -1,0 +1,136 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ parent() }} | Transactions Archives  {% endblock %}
+
+{% block body %}
+    <h1>Transactions Archives</h1>
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ transaction.id }}</td>
+            </tr>
+            <tr>
+                <th>email de l'auteur</th>
+                {% if null != transaction.AnnonceRecherche %}
+                     <td>{{ transaction.AnnonceRecherche.demandeurObjet.idUser.email}}</td>
+                {% elseif null != transaction.AnnonceTrouve %}
+                     <td>{{ transaction.AnnonceTrouve.trouveurObjet.idUser.email}}</td>
+                {% else %}
+                     <td></td>
+                {% endif %}   
+            </tr>
+              <tr>
+              <th>Id de la personne à payer </th>
+                   {% if  null != transaction.AnnonceRecherche%}
+                        <td>{{transaction.idUser.id}}</td>
+                   {% else %}
+                        <td>{{transaction.annonceTrouve.trouveurObjet.idUser.id}}</td>
+                   {% endif %}
+            </tr>
+
+            <tr>
+              <th>email de la personne à payer </th>
+
+                   {% if  null != transaction.AnnonceRecherche%}
+                        <td>{{transaction.idUser.email}}</td>
+                   {% else %}
+                        <td>{{transaction.annonceTrouve.trouveurObjet.idUser.email}}</td>
+                   {% endif %}
+            </tr>
+            <tr>
+              <th>nom et prenom de la personne à payer </th>
+
+                   {% if  null != transaction.AnnonceRecherche%}
+                        <td>{{transaction.idUser.nom}} {{transaction.idUser.prenom}} </td>
+                   {% else %}
+                        <td>{{transaction.annonceTrouve.trouveurObjet.idUser.nom}} {{transaction.annonceTrouve.trouveurObjet.idUser.prenom}}</td>
+                   {% endif %}
+               
+            </tr>
+
+            <tr>
+                <th>Id de la personne qui a payé </th>
+
+                {% if null != transaction.AnnonceTrouve%}
+                    <td>{{transaction.idUser.id}}</td>
+                {% else %}
+                       <td>{{transaction.annonceRecherche.demandeurObjet.idUser.id}}</td>  
+                {% endif %}
+            </tr>
+
+
+            <tr>
+                <th>email de la personne qui a payé </th>
+
+                {% if null != transaction.AnnonceTrouve%}
+                    <td>{{transaction.idUser.email}}</td>
+                {% else %}
+                       <td>{{transaction.annonceRecherche.demandeurObjet.idUser.email}}</td>  
+                {% endif %}
+            </tr>
+
+
+            
+            <tr>
+                <th>nom et prenom de la personne qui a payé </th>
+
+                {% if null != transaction.AnnonceTrouve%}
+                    <td>{{transaction.idUser.nom}} {{transaction.idUser.prenom}}</td>
+                {% else %}
+                       <td>{{transaction.annonceRecherche.demandeurObjet.idUser.nom}} {{transaction.annonceRecherche.demandeurObjet.idUser.prenom}}</td>  
+                {% endif %}
+            </tr>
+
+              <tr>    
+                {% if null != transaction.AnnonceRecherche %}
+                     <th>Id Annnonce Recherche</th>           
+                     <td>{{ transaction.AnnonceRecherche.id}}</td>
+                     {# <td></td> #}
+                {% elseif null != transaction.AnnonceTrouve %}
+                     <th>Id Annnonce Trouve</th>   
+                     {# <td></td> #}
+                     <td>{{ transaction.AnnonceTrouve.id}}</td>
+                {% else %}
+                     <td></td>
+                {% endif %}         
+            </tr>
+            <tr>
+               <th>rib</th>
+                 {% if null != transaction.AnnonceTrouve%}
+                  <td>{{transaction.annonceTrouve.trouveurObjet.rib}}</td>  
+                  {% else %}
+                   <td>{{transaction.idUser.trouveurObjet.rib}}</td>
+                    {% endif %}
+            </tr>
+
+              <tr>
+               <th>prix</th>
+             
+                 {% if null != transaction.AnnonceTrouve%}
+                  <td>{{transaction.annonceTrouve.prix}} €</td>  
+                  {% else %}
+                   <td>{{transaction.annonceRecherche.prix}} €</td>
+                    {% endif %}
+            </tr>
+
+            <tr>
+                <th>Statut</th>
+                <td>{{ transaction.statut }}</td>
+            </tr>
+            <tr>
+                <th>Date De Transaction</th>
+                <td>{{ transaction.dateDeTransaction ? transaction.dateDeTransaction|date('d-m-Y H:i:s') : '' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="d-flex justify-content-start mb-4 ms-2">
+      <a class="btn btn-primary" href="{{ path('app_transaction_archives') }}">Retour à la liste</a>
+    </div>
+    
+    <div class="d-flex justify-content-center mb-4 ms-2">
+    {{ include('back/transaction_back/_delete_form.html.twig') }}
+    </div>
+
+{% endblock %}

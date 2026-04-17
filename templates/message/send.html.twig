@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Message{% endblock %}
+
+{% block body %}
+
+<section class="container">
+   <div class="row">
+       <div class="col">
+         <h1>Envoyer un message</h1>
+
+         
+         {% if null != transaction.annonceRecherche %}
+           <p>Vous allez envoyer un message pour votre Annonce Recherche numéro ({{transaction.annonceRecherche.id}})</p>
+           <h3> {{ transaction.annonceRecherche.titre}} </h3>
+           {% else %}
+              <p>Vous allez envoyer un message pour votre Annonce Trouvé numéro ({{transaction.annonceTrouve.id}}) </p>
+              <h3> {{ transaction.annonceTrouve.titre}} </h3>
+         {% endif %}
+         
+         {{ form(form) }}
+        <a class="btn btn-primary" data-bs-toggle="offcanvas" href="#offcanvasExample" role="button" aria-controls="offcanvasExample">
+          voir mes dossiers
+        </a>
+       </div>
+   </div>
+</section>
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="offcanvasExample" aria-labelledby="offcanvasExampleLabel">
+  <div class="offcanvas-header">
+    <h2 class="offcanvas-title" id="offcanvasExampleLabel">Mes dossiers</h2>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+     <div class="list-group">
+         <a href="{{ path("app_message", {'idTransaction':notification.idTransaction, 'idNotif':notification.id  }) }}" class="list-group-item list-group-item-action">Accueil</a>
+     </div>
+     <div class="list-group">
+         <a href="{{ path("app_messageProfil") }}" class="list-group-item list-group-item-action "> choisir pour quelle annonce envoyer votre message</a>
+     </div>
+     <div class="list-group">
+         <a href="{{ path("envoye", {'idTransaction':notification.idTransaction, 'idNotif':notification.id  }) }}" class="list-group-item list-group-item-action ">Boite de mes Messages envoyés</a>
+     </div>
+     <div class="list-group">
+         <a href="{{ path("envoye",{'idTransaction':notification.idTransaction, 'idNotif':notification.id  }) }}" class="list-group-item list-group-item-action">Boite de réception</a>
+     </div>
+     <div class="list-group">
+         <a href="{{ path("send" ,{'idTransaction':notification.idTransaction, 'idNotif':notification.id  })  }}" class="list-group-item list-group-item-action  active">Envoyer</a>
+     </div>
+  </div>
+</div>
+
+{% endblock %}

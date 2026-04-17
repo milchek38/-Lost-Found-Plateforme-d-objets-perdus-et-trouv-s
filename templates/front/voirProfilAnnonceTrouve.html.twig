@@ -1,0 +1,40 @@
+{% extends "base.html.twig" %}
+
+{% block title %} {{ parent() }} | Détails de mon Annonce Trouvé{% endblock %}
+
+{% block body %}
+
+
+
+
+    <h1 class="text-center">{{ annonceTrouve.titre }}</h1>
+
+    <div class="card mb-3 col-8 mx-auto couleur2">
+     <h4 class="card-text text-center">Numéro d'annonce: {{annonceTrouve.id}}</h4>
+        {% if null != annonceTrouve.photo %}
+            <div class="text-center mt-2">
+                <img src="{{ vich_uploader_asset(annonceTrouve) }}" class="img-fluid" alt="photo" style="max-height:500px">
+            </div>
+        {% endif %}
+        <div class="card-body">
+            <h5 class="card-title text-center">{{ annonceTrouve.titre }}</h5>
+            <p class="card-text text-center">{{ annonceTrouve.adresseLieu}}</p>
+            <p class="card-text text-center">{{ annonceTrouve.departement}}</p>
+            <p class="card-text text-center">{{ annonceTrouve.pays}}</p>
+            <p class="card-text text-center">{{ annonceTrouve.prix}} €</p>
+            <p class="card-text">{{ annonceTrouve.text|nl2br }}</p>
+        </div>
+    </div>
+    <div class="text-center d-flex flex-column  align-items-center">
+        <a href="{{ path('profilAnnonceTrouve') }}" class="btn btn-primary col-2 mb-3">Retour à mes Annonces Trouve</a>
+        {% if null != transaction %}
+         <p>les boutons supprimer et modifier sont indisponibles vous avez une transaction liée à votre annonce, merci de la finaliser </p>
+       {% else %} 
+        <a href="{{ path('edit_profilannonceTrouve' , {id:annonceTrouve.id}) }}" class="btn btn-secondary col-2 mb-3">Modifier</a>
+        <div class="d-flex justify-content-center mb-4 ms-2">
+         {{include('front/_delete_fromAnnonceTrouve.html.twig', {'annonce_trouve': annonceTrouve}) }}
+        </div>
+{% endif %}
+
+
+{% endblock %}

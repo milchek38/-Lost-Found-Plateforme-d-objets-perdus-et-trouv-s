@@ -1,0 +1,110 @@
+{% extends 'base.html.twig' %}
+
+{% block title %} {{ parent() }} |   Transactions filtrées par jour, par semaine, par mois{% endblock %}
+
+{% block body %}
+    <h1>Transactions filtrées par jour, par semaine, par mois </h1>
+      <br>
+    {% set nbTransactionsValidees = 0 %}
+    {% set nbTransactionsParJour = {} %}
+    {% set nbTransactionsParSemaine = {} %}
+    {% set nbTransactionsParMois = {} %}
+    {% set nbTransactionsParPays = {} %}
+
+    {# {% set nbTransactionsArchivé = 0 %}
+    {% set nbTransactionsParJourArchivé = {} %}
+    {% set nbTransactionsParSemaineArchivé = {} %}
+    {% set nbTransactionsParMoisArchivé = {} %} #}
+
+
+   {#  for qui vérifie pour validéer #}
+    {% for transaction in transactions %}
+        {% if transaction.statut == 'Validé' %}
+            {% set nbTransactionsValidees = nbTransactionsValidees + 1 %}
+
+            {% set dateDeTransaction = transaction.dateDeTransaction|date('Y-m-d') %}
+            {% set jourDeTransaction = dateDeTransaction|date('d/m/Y') %}
+            {% set semaineDeTransaction = dateDeTransaction|date('W') %}
+             {% set mois = transaction.dateDeTransaction|date('Y-m') %}
+
+            {% set nbTransactionsParMois = nbTransactionsParMois|merge({(mois): (nbTransactionsParMois[mois]|default(0)) + 1}) %}
+            {% set nbTransactionsParJour = nbTransactionsParJour|merge({(jourDeTransaction): (nbTransactionsParJour[jourDeTransaction]|default(0)) + 1}) %}
+            {% set nbTransactionsParSemaine = nbTransactionsParSemaine|merge({(semaineDeTransaction): (nbTransactionsParSemaine[semaineDeTransaction]|default(0)) + 1}) %}
+        {% endif %}
+    {% endfor %}
+
+
+    {# ---------------for qui vérifie archivéer  #}
+{# {% set datesArchivées = [] %}
+
+{% for transaction in transactions %}
+    {% if transaction.statut == 'Archivé' %}
+        {% set dateDeTransaction = transaction.dateDeTransaction|date('Y-m-d') %}
+
+        {% if dateDeTransaction not in datesArchivées %}
+            {% set datesArchivées = datesArchivées + [dateDeTransaction] %}
+            {% set nbTransactionsArchivé = nbTransactionsArchivé + 1 %}
+            {% set jourDeTransaction = dateDeTransaction|date('d/m/Y') %}
+            {% set semaineDeTransaction = dateDeTransaction|date('W') %}
+            {% set mois = transaction.dateDeTransaction|date('Y-m') %}
+
+            {% set nbTransactionsParMoisArchivé = nbTransactionsParMois|merge({(mois): (nbTransactionsParMoisaArchivé[mois]|default(0)) + 1}) %}
+            {% set nbTransactionsParJourArchivé = nbTransactionsParJour|merge({(jourDeTransaction): (nbTransactionsParJour[jourDeTransaction]|default(0)) + 1}) %}
+            {% set nbTransactionsParSemaineArchivé = nbTransactionsParSemaine|merge({(semaineDeTransaction): (nbTransactionsParSemaine[semaineDeTransaction]|default(0)) + 1}) %}
+        {% endif %}
+    {% endif %}
+{% endfor %} #}
+
+
+  <div class="d-flex flex-column m-2">
+     {# Affichage du nombre de transactions validées #}
+       <h3>Transactions Validées</h3>
+      <h4>Nombre total de transactions validées : {{ nbTransactionsValidees }}</h4>
+      {# Affichage des transactions validées par jour #}
+      <h5>Transactions validées par jour :</h5>
+      {% for jour, nb in nbTransactionsParJour %}
+          <p>{{ jour }} : {{ nb }}</p>
+      {% endfor %}
+      {# Affichage des transactions validées par semaine #}
+      <h3>Transactions validées par semaine :</h3>
+      {% for semaine, nb in nbTransactionsParSemaine %}
+          <p>Semaine {{ semaine +1}} : {{ nb }} </p>
+      {% endfor %}
+      {# Affichage des transactions validées par mois #}
+      <h3>Transactions validées par mois :</h3>
+      {% for mois, nb in nbTransactionsParMois %}
+          <p>{{ mois|date('F Y') }} : {{ nb }}</p>
+      {% endfor %}
+  </div>
+
+  <hr>
+
+{# Affichage du nombre de transactions archivées #}
+ {# <div class="d-flex flex-column m-2"> 
+
+ <h3>Transactions Archivées</h3>
+  <h4>Nombre de transactions totales archivées : {{ nbTransactionsArchivé }}</h4>
+
+   
+
+   {# Affichage des transactions archivées par jour #}
+  {# <h5>Transactions  archivées par jour :</h5>
+  {% for jour, nb in  nbTransactionsParJourArchivé %}
+    <p>{{ jour }} : {{ nb }}</p>
+   {% endfor %}
+   {# Affichage des transactions archivées par semaine #}
+  {# <h3>Transactions archivées par semaine :</h3>
+  {% for semaine, nb in nbTransactionsParSemaineArchivé %}
+    <p>Semaine {{ semaine +1 }} : {{ nb }}</p>
+  {% endfor %}
+
+   {# Affichage des transactions archivées par mois #}
+   {# <h3>Transactions archivées par mois :</h3>
+   {% for mois, nb in nbTransactionsParMoisArchivé %}
+    <p>{{ mois|date('F Y') }} : {{ nb }}</p>
+   {% endfor %} 
+ </div>  #}
+
+{% endblock %}
+  
+

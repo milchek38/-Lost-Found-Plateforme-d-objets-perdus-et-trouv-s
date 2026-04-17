@@ -1,0 +1,18 @@
+ {% extends "base.html.twig" %}
+
+{% block title %} {{ parent() }} | litige{% endblock %}
+
+{% block body %}
+ 
+ <h1 class="text-center">Litige</h1>
+ 
+ <div class="col-5 mx-auto">
+   {{ form_start(formlitige) }}
+    {{ form_row(formlitige._token) }} {# Ajouter un champ CSRF #}
+     {{ form_widget(formlitige) }}
+       <input type="hidden" name='idTransactionLitige' value='{{ transaction.id }}'>  
+     <button class="btn  btn-success">{{ button_label|default('Sauvegarder') }}</button>
+  {{ form_end(formlitige) }}
+
+ </div>
+{% endblock %}
